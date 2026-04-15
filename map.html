@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Indonesia Floods and Health Facilities Map</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([-5.0, 120.0], 5); // Center on Indonesia
+
+        // Add a tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Sample data for floods and health facilities
+        var floods = [
+            { location: [-6.2000, 106.8456], name: "Jakarta Flood", description: "Severe flooding in Jakarta." },
+            { location: [-7.2504, 112.7688], name: "Surabaya Flood", description: "Flooding in Surabaya." }
+        ];
+
+        var healthFacilities = [
+            { location: [-6.2146, 106.8451], name: "Health Clinic A", description: "Nearest health facility to floods in Jakarta." },
+            { location: [-7.2694, 112.7350], name: "Health Clinic B", description: "Health facility in Surabaya." }
+        ];
+
+        // Add flood markers
+        floods.forEach(function(flood) {
+            L.marker(flood.location)
+                .addTo(map)
+                .bindPopup(`<b>${flood.name}</b><br>${flood.description}`);
+        });
+
+        // Add health facility markers
+        healthFacilities.forEach(function(facility) {
+            L.marker(facility.location)
+                .addTo(map)
+                .bindPopup(`<b>${facility.name}</b><br>${facility.description}`);
+        });
+    </script>
+</body>
+</html>

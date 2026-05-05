@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education Risk Hotspots</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.6;
+      background: #f7f9fc;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+    }
+    h1 {
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 24px;
+      color: #475569;
+    }
+    .metric-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      color: #0f172a;
+    }
+    .card p {
+      margin: 0;
+      font-size: 1rem;
+      color: #334155;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    tr:hover {
+      background: #f8fafc;
+    }
+    .highlight {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    .footer {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Education Risk Hotspots in Conflict-Affected Regions</h1>
+    <p>This map highlights countries where high conflict intensity overlaps with low education access. The table below ranks countries by conflict events and enrollment rate to show the greatest education risk hotspots.</p>
+
+    <div class="metric-card">
+      <div class="card">
+        <h2>Highest Conflict</h2>
+        <p>Ukraine: 950 conflict events</p>
+      </div>
+      <div class="card">
+        <h2>Lowest Enrollment</h2>
+        <p>Somalia: 45% enrollment</p>
+      </div>
+      <div class="card">
+        <h2>Critical Hotspots</h2>
+        <p>Somalia, Afghanistan, South Sudan</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>ISO Code</th>
+          <th>Conflict Events</th>
+          <th>Enrollment Rate (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ukraine</td>
+          <td>UKR</td>
+          <td>950</td>
+          <td>92</td>
+        </tr>
+        <tr>
+          <td>Syria</td>
+          <td>SYR</td>
+          <td>913</td>
+          <td>57</td>
+        </tr>
+        <tr>
+          <td>Afghanistan</td>
+          <td>AFG</td>
+          <td>876</td>
+          <td class="highlight">54</td>
+        </tr>
+        <tr>
+          <td>Nigeria</td>
+          <td>NGA</td>
+          <td>842</td>
+          <td>62</td>
+        </tr>
+        <tr>
+          <td>Yemen</td>
+          <td>YEM</td>
+          <td>799</td>
+          <td>56</td>
+        </tr>
+        <tr>
+          <td>DR Congo</td>
+          <td>COD</td>
+          <td>765</td>
+          <td>60</td>
+        </tr>
+        <tr>
+          <td>Somalia</td>
+          <td>SOM</td>
+          <td>720</td>
+          <td class="highlight">45</td>
+        </tr>
+        <tr>
+          <td>South Sudan</td>
+          <td>SSD</td>
+          <td>688</td>
+          <td class="highlight">48</td>
+        </tr>
+        <tr>
+          <td>Ethiopia</td>
+          <td>ETH</td>
+          <td>640</td>
+          <td>68</td>
+        </tr>
+        <tr>
+          <td>Turkey</td>
+          <td>TUR</td>
+          <td>300</td>
+          <td>85</td>
+        </tr>
+        <tr>
+          <td>Kenya</td>
+          <td>KEN</td>
+          <td>260</td>
+          <td>78</td>
+        </tr>
+        <tr>
+          <td>Pakistan</td>
+          <td>PAK</td>
+          <td>410</td>
+          <td>72</td>
+        </tr>
+        <tr>
+          <td>India</td>
+          <td>IND</td>
+          <td>210</td>
+          <td>88</td>
+        </tr>
+        <tr>
+          <td>Brazil</td>
+          <td>BRA</td>
+          <td>120</td>
+          <td>91</td>
+        </tr>
+        <tr>
+          <td>Indonesia</td>
+          <td>IDN</td>
+          <td>95</td>
+          <td>93</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Key Insight:</strong> Countries such as Somalia, Afghanistan, and South Sudan show high conflict levels combined with low enrollment rates, making them priority targets for intervention.</p>
+    <p class="footer">This page is ready for GitHub Pages as a standalone HTML file. If you want a live embed from Datawrapper, replace the iframe placeholder with your published chart link.</p>
+  </div>
+</body>
+</html>

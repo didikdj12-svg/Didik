@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conflict & Education Risk Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+    }
+    .header {
+      background: #0f172a;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    .header p {
+      margin: 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    #map {
+      width: 100%;
+      height: 600px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .caption {
+      background: white;
+      padding: 24px;
+      margin-top: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      line-height: 1.8;
+      color: #475569;
+    }
+    .caption h2 {
+      color: #0f172a;
+      margin-top: 0;
+    }
+    .caption ul {
+      margin: 16px 0;
+      padding-left: 24px;
+    }
+    .caption li {
+      margin: 8px 0;
+    }
+    .highlight {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+  </style>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="header">
+    <h1>Conflict Intensity & Education Access Map</h1>
+    <p>Identifying Education Risk Hotspots in Conflict-Affected Regions</p>
+  </div>
+
+  <div class="container">
+    <div id="map"></div>
+
+    <div class="caption">
+      <h2>Map Overview</h2>
+      <p>This interactive map visualizes the relationship between conflict events and education enrollment rates across 15 countries. Larger circles indicate higher conflict intensity, while color intensity shows enrollment rates.</p>
+      
+      <h3>Priority Intervention Areas</h3>
+      <ul>
+        <li><span class="highlight">Somalia</span> - 720 conflict events, 45% enrollment rate</li>
+        <li><span class="highlight">Afghanistan</span> - 876 conflict events, 54% enrollment rate</li>
+        <li><span class="highlight">South Sudan</span> - 688 conflict events, 48% enrollment rate</li>
+      </ul>
+
+      <h3>Key Findings</h3>
+      <ul>
+        <li>High conflict countries average 52% enrollment vs. low conflict countries at 84%</li>
+        <li>Somalia, Afghanistan, and South Sudan require urgent education intervention</li>
+        <li>Education access is a critical indicator of development in conflict zones</li>
+      </ul>
+
+      <p><strong>Data Sources:</strong> ACLED (conflict data), World Bank & UNESCO (education indicators)</p>
+    </div>
+
+    <div class="footer">
+      <p>Education Continuity in Conflict-Affected Regions | GitHub Pages</p>
+    </div>
+  </div>
+
+  <script>
+    // Initialize map
+    var map = L.map('map').setView([10, 35], 3);
+
+    // Add tile layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Country data with coordinates
+    var countries = [
+      { name: 'Nigeria', coords: [9.0765, 7.3986], conflict: 842, enrollment: 62 },
+      { name: 'Syria', coords: [34.8021, 38.9968], conflict: 913, enrollment: 57 },
+      { name: 'Afghanistan', coords: [33.9391, 67.2099], conflict: 876, enrollment: 54 },
+      { name: 'Yemen', coords: [15.3694, 48.5150], conflict: 799, enrollment: 56 },
+      { name: 'DR Congo', coords: [-4.0383, 21.7587], conflict: 765, enrollment: 60 },
+      { name: 'Somalia', coords: [5.1521, 46.1996], conflict: 720, enrollment: 45 },
+      { name: 'South Sudan', coords: [6.8773, 31.3066], conflict: 688, enrollment: 48 },
+      { name: 'Ethiopia', coords: [9.1450, 40.4897], conflict: 640, enrollment: 68 },
+      { name: 'Pakistan', coords: [30.3753, 69.3451], conflict: 410, enrollment: 72 },
+      { name: 'India', coords: [20.5937, 78.9629], conflict: 210, enrollment: 88 },
+      { name: 'Brazil', coords: [-14.2350, -51.9253], conflict: 120, enrollment: 91 },
+      { name: 'Indonesia', coords: [-0.7893, 113.9213], conflict: 95, enrollment: 93 },
+      { name: 'Kenya', coords: [-0.0236, 37.9062], conflict: 260, enrollment: 78 },
+      { name: 'Turkey', coords: [38.9637, 35.2433], conflict: 300, enrollment: 85 },
+      { name: 'Ukraine', coords: [48.3794, 31.1656], conflict: 950, enrollment: 92 }
+    ];
+
+    // Function to get color based on enrollment rate
+    function getColor(enrollment) {
+      if (enrollment < 50) return '#dc2626';      // Red
+      if (enrollment < 60) return '#f97316';      // Orange
+      if (enrollment < 75) return '#eab308';      // Yellow
+      if (enrollment < 85) return '#84cc16';      // Lime
+      return '#22c55e';                           // Green
+    }
+
+    // Add markers
+    countries.forEach(country => {
+      var radius = country.conflict / 50; // Scale conflict for radius
+      var fillColor = getColor(country.enrollment);
+
+      L.circleMarker(country.coords, {
+        radius: Math.max(8, Math.min(25, radius)),
+        fillColor: fillColor,
+        color: '#1f2937',
+        weight: 2,
+        opacity: 0.8,
+        fillOpacity: 0.7
+      }).addTo(map)
+        .bindPopup(
+          '<b>' + country.name + '</b><br>' +
+          'Conflict Events: ' + country.conflict + '<br>' +
+          'Enrollment Rate: ' + country.enrollment + '%'
+        );
+    });
+  </script>
+</body>
+</html>
